@@ -1,5 +1,8 @@
 # Nassau Candy Distributor — Factory-to-Customer Shipping Route Efficiency
 
+**Live dashboard:** https://chhaya-77.github.io/Factory-to-Customer-Shipping-Route-Efficiency-Analysis/
+**Research paper:** https://chhaya-77.github.io/Factory-to-Customer-Shipping-Route-Efficiency-Analysis/Nassau%20Candy%20-%20Research%20Paper.pdf
+
 A Streamlit dashboard that turns the supplied order and shipment file into
 route-level operational intelligence: which factory-to-customer lanes are fast,
 which are slow, where reliability breaks down, and what to change.
@@ -58,7 +61,7 @@ app.py                  Streamlit application
 pipeline.py             cleaning, lead-time repair, aggregation, KPIs
 data/nassau_candy.csv   source data
 .streamlit/config.toml  theme
-docs/                   research paper, analysis report and executive summary
+docs/                   index.html (the deployed dashboard) and the two PDFs
 requirements.txt
 ```
 
