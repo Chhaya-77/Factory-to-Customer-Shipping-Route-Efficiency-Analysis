@@ -58,7 +58,7 @@ app.py                  Streamlit application
 pipeline.py             cleaning, lead-time repair, aggregation, KPIs
 data/nassau_candy.csv   source data
 .streamlit/config.toml  theme
-docs/                   research report and executive summary
+docs/                   research paper, analysis report and executive summary
 requirements.txt
 ```
 
