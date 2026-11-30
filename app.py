@@ -373,12 +373,17 @@ with st.sidebar:
     threshold = st.slider("Lead-time threshold", 1, 14, 7, format="%d d", key="thr")
     min_vol = st.slider("Min route volume", 5, 200, 30, step=5, key="vol")
 
-    if st.button("Reset filters"):
-        for k, v in {"from": months[0], "to": months[-1], "region": "All regions",
-                     "state": "All states", "mode": "All modes",
-                     "factory": "All factories", "thr": 7, "vol": 30}.items():
-            st.session_state[k] = v
-        st.rerun()
+    def _reset_filters() -> None:
+        # a callback runs before the widgets are rebuilt, which is the only
+        # point where widget keys may be written without raising
+        # StreamlitWidgetAlreadyInstantiatedError
+        for key, value in {"from": months[0], "to": months[-1],
+                           "region": "All regions", "state": "All states",
+                           "mode": "All modes", "factory": "All factories",
+                           "thr": 7, "vol": 30}.items():
+            st.session_state[key] = value
+
+    st.button("Reset filters", on_click=_reset_filters)
 
     st.html(
         '<div class="rail-note"><b>On the data:</b> ship dates in the source file carry '
