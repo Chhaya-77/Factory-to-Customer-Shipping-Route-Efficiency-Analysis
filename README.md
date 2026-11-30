@@ -10,17 +10,6 @@ which are slow, where reliability breaks down, and what to change.
 **Data:** 10,194 shipment lines / 8,549 orders, 2 Jan 2024 – 31 Dec 2025,
 5 factories, 49 US states and 10 Canadian provinces.
 
-## Run it
-
-```bash
-pip install -r requirements.txt
-streamlit run app.py
-```
-
-Then open http://localhost:8501.
-
-Python 3.10 or newer. Nothing else is needed — the dataset ships in `data/`.
-
 ## What is in the dashboard
 
 **Route efficiency** — the eight fastest and eight slowest routes at the current
