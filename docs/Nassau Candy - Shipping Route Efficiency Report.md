@@ -130,11 +130,39 @@ First Class, Second Class, Standard Class — and all mode-level statistics are
 grouped on that field.
 
 Two supporting fields were derived for analysis: an efficiency score (section
-4) and a delay flag (section 7).
+4) and a delay flag (section 8).
 
 ---
 
-## 3. Route definition and aggregation
+## 3. Exploratory analysis
+
+**Volume and concentration.** The file holds 10,194 order lines across 8,549
+orders, 38,654 units and $141,784 of sales, at a gross margin of 65.9%. Volume is
+concentrated: two plants supply 96% of it (Lot's O' Nuts 5,692 shipments,
+Wicked Choccy's 4,152) while Secret Factory, The Other Factory and Sugar Shack
+account for 217, 100 and 33 between them. Any network-level average is therefore
+dominated by those two plants, and factory comparisons outside them are
+descriptive only.
+
+**Mode mix.** Standard Class carries 60.0% of volume, Second Class 19.4%, First
+Class 15.2% and Same Day 5.4%. The mix is stable across the two years, moving by
+less than three points.
+
+**Seasonality.** Monthly volume runs near 300 lines through early 2024 and peaks
+at 830–848 in September, November and December 2025, consistent with a
+confectionery calendar. Lead time does not rise with those peaks; the seasonal
+effect is on volume, not service.
+
+**Trend.** Average lead time rose from 4.07 days in 2024 to 4.45 days in 2025
+(+9%), and the share of late shipments from 5.5% to 13.0% (more than double).
+Because the mode mix barely moved, the deterioration is not a change in how
+orders were shipped: performance inside the existing mix got worse.
+
+**Distribution shape.** Lead time is concentrated between 3 and 6 days: median
+4, 90th percentile 7, range 0–11. The distribution is not bimodal by geography
+or by plant, which is the first sign that neither explains the spread.
+
+## 4. Route definition and aggregation
 
 A route is one factory shipping to one customer state, for example
 `Wicked Choccy's → Ohio`. For every route the analysis aggregates:
@@ -160,7 +188,7 @@ in practice statements about those two plants.
 
 ---
 
-## 4. Efficiency benchmarking
+## 5. Efficiency benchmarking
 
 ### 4.1 Ranking
 
@@ -210,13 +238,13 @@ shipments, 4.33 days, 20.4% late.
 ### 4.2 Comparison across ship modes
 
 Benchmarked routes are not confined to one mode; each route carries a mix. The
-mode comparison in section 6 is therefore the cleaner test of modal performance,
+mode comparison in section 7 is therefore the cleaner test of modal performance,
 and it points the same way: the difference between modes on the same road is far
 larger than the difference between roads.
 
 ---
 
-## 5. Geographic bottleneck analysis
+## 6. Geographic bottleneck analysis
 
 ### 5.1 Regions
 
@@ -268,7 +296,7 @@ geography is not where the improvement lies.
 
 ---
 
-## 6. Ship mode performance
+## 7. Ship mode performance
 
 | Ship mode | Shipments | Share | Avg days | P90 | % late | Cost/unit | Profit/unit | Margin |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -300,7 +328,7 @@ and gross profit, not freight or carrier cost.
 
 ---
 
-## 7. Key performance indicators
+## 8. Key performance indicators
 
 | KPI | Definition | Value |
 | --- | --- | --- |
@@ -317,7 +345,7 @@ decline of that size points at execution rather than policy.
 
 ---
 
-## 8. The application
+## 9. The application
 
 The Streamlit dashboard carries the analysis; a desktop build of the same
 interface ships beside it.
@@ -336,7 +364,7 @@ faded and the worst corridor is outlined.
 
 **Ship mode comparison.** Per-mode cards, average lead time and slippage against
 each mode's window as bar charts with the network average marked, and the
-cost–time table in section 6.
+cost–time table in section 7.
 
 **Route drill-down.** Any route selectable, its KPIs, how it compares with its
 state's average, the last 30 orders as an order-date → ship-date timeline, and
@@ -348,13 +376,33 @@ mode filter (plus factory), a lead-time threshold slider that re-drives the
 control for the leaderboards. Every filter re-runs all four modules and the KPI
 strip together.
 
-**Data and method.** The validation table from section 1.5 and the assumption
-from section 1.6 are printed at the foot of the application, so a reader can see
-what the numbers rest on without leaving the screen.
+**What the application does not show.** The validation table (section 1.5) and
+the service-window assumption (section 1.6) are documented here rather than on
+screen, so the dashboard stays to the brief's four modules and five KPIs.
 
 ---
 
-## 9. Recommendations
+## 10. Key insights
+
+1. **Mode moves service far more than geography does.** Lead time spans 0.38 to
+   5.32 days across the four modes, 1.47 days across all 58 benchmarked routes,
+   and 0.14 days across the four regions.
+2. **Second Class is dominated by First Class.** One day slower, 27.8% late
+   against 14.6%, same cost per unit and same margin, and slower on 53 of the 55
+   routes that carry both.
+3. **More than half of all lateness sits in one mode.** Second Class accounts for
+   551 of the network's 1,011 late shipments on 19.4% of volume.
+4. **Standard Class is reliable where the volume is.** 60% of shipments and 3.6%
+   late; the promise is being kept on the bulk of the business.
+5. **There is no cost penalty for speed in this file.** Cost per unit varies by
+   six cents across a 14-fold difference in lead time.
+6. **Performance worsened in 2025 without a mix change.** 4.07 to 4.45 days and
+   5.5% to 13.0% late, with the mode mix moving less than three points.
+7. **Variability is a separate problem from speed.** Wicked Choccy's →
+   Connecticut averages 3.87 days with a 2.34-day standard deviation; customers
+   cannot plan against an average like that.
+
+## 11. Recommendations
 
 1. **Re-tier Second Class volume into First Class where the lane supports it.**
    Same cost per unit, one day faster, and roughly half the lateness on 53 of 55
@@ -378,7 +426,7 @@ what the numbers rest on without leaving the screen.
 
 ---
 
-## 10. Limitations
+## 12. Limitations
 
 - Lead times are recovered from a corrupted column by a documented rule, not
   read from clean source data. The recovery is validated against the expected
